@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feexy Loan Service</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#0f75bc,#17b978);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:#ffffff;
+    padding:25px;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    overflow:auto;
+    max-height:95vh;
+}
+
+h1{
+    color:#0f75bc;
+    margin-bottom:5px;
+}
+
+.about{
+    font-size:13px;
+    color:#555;
+    margin-bottom:15px;
+}
+
+.rating{
+    color:gold;
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#17b978;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.result{
+    margin-top:15px;
+    font-size:14px;
+    color:#333;
+    background:#f1f1f1;
+    padding:10px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Feexy Loan Service</h1>
+
+    <div class="about">
+        We provide fast, simple and reliable mobile loans with an easy application process.
+        Calculate your repayment below and apply instantly through WhatsApp.
+    </div>
+
+    <div class="rating">
+        ★★★★★ (4.9/5 Client Rating)
+    </div>
+
+    <input type="text" id="name" placeholder="Enter your full name">
+    <input type="number" id="amount" placeholder="Enter loan amount (KES)">
+    <input type="number" id="days" placeholder="Repayment period (days)">
+
+    <button onclick="calculateLoan()">Calculate Repayment</button>
+
+    <div class="result" id="result" style="display:none;"></div>
+
+    <button onclick="applyLoan()">Apply for Loan via WhatsApp</button>
+
+</div>
+
+<script>
+var totalPayable = 0;
+
+function calculateLoan(){
+    var amount = parseFloat(document.getElementById("amount").value);
+    var days = parseInt(document.getElementById("days").value);
+
+    if(isNaN(amount) || isNaN(days)){
+        alert("Enter loan amount and days");
+        return;
+    }
+
+    // Interest: 10% per 7 days
+    var interestRatePerWeek = 0.10;
+    var weeks = days / 7;
+    var interest = amount * interestRatePerWeek * weeks;
+
+    totalPayable = amount + interest;
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+        "Loan Amount: KES " + amount.toFixed(2) + "<br>" +
+        "Interest: KES " + interest.toFixed(2) + "<br>" +
+        "<strong>Total Repayment: KES " + totalPayable.toFixed(2) + "</strong>";
+}
+
+function applyLoan(){
+    var name = document.getElementById("name").value.trim();
+    var amount = document.getElementById("amount").value.trim();
+    var days = document.getElementById("days").value.trim();
+
+    if(name === "" || amount === "" || days === ""){
+        alert("Please fill all fields and calculate first");
+        return;
+    }
+
+    if(totalPayable === 0){
+        alert("Please calculate repayment first");
+        return;
+    }
+
+    var phoneNumber = "2547XXXXXXXX"; // your WhatsApp number
+
+    var message = "Hello, I would like to apply for a loan.\n\n" +
+                  "Name: " + name + "\n" +
+                  "Loan Amount: KES " + amount + "\n" +
+                  "Repayment Period: " + days + " days\n" +
+                  "Total Repayment: KES " + totalPayable.toFixed(2);
+
+    var url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
